@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Finance</p>
+        <h1>Budget Monitor</h1>
+        <p>Catat belanja harian dan pantau aset total dalam satu layar HP.</p>
+      </div>
+      <div class="top-chip" id="header-master-total">Rp0</div>
+    </header>
+
+    <section class="hero-grid">
+      <article class="hero-card gradient-income">
+        <span>Masuk Bulan Ini</span>
+        <strong id="hero-income">Rp0</strong>
+      </article>
+      <article class="hero-card gradient-expense">
+        <span>Keluar Bulan Ini</span>
+        <strong id="hero-expense">Rp0</strong>
+      </article>
+      <article class="hero-card gradient-net">
+        <span>Selisih Bulan Ini</span>
+        <strong id="hero-net">Rp0</strong>
+      </article>
+    </section>
+
+    <main>
+      <section id="tab-belanja" class="tab-content active">
+        <h2>Menu Utama Belanja</h2>
+        <form id="expense-form" class="card form-grid">
+          <label>
+            Tanggal
+            <input type="date" id="expense-date" required />
+          </label>
+          <label>
+            Nominal Belanja (Rp)
+            <input type="number" id="expense-amount" min="0" step="100" placeholder="50000" required />
+          </label>
+          <label>
+            Notes Belanja
+            <textarea id="expense-notes" rows="3" placeholder="Contoh: belanja mingguan"></textarea>
+          </label>
+          <button type="submit">Simpan Belanja</button>
+        </form>
+
+        <div class="card quick-summary">
+          <h3>Ringkasan Cepat</h3>
+          <p>Total pengeluaran bulan ini: <strong id="expense-month-total">Rp0</strong></p>
+          <p>Total pemasukan bulan ini: <strong id="income-month-total">Rp0</strong></p>
+          <p>Jumlah transaksi bulan ini: <strong id="month-transaction-count">0 transaksi</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>Riwayat Transaksi</h3>
+            <button id="clear-transactions" class="danger" type="button">Hapus Semua</button>
+          </div>
+          <ul id="transaction-list" class="transaction-list"></ul>
+        </div>
+      </section>
+
+      <section id="tab-aset" class="tab-content">
+        <h2>Aset (Bank, Investasi, Cash)</h2>
+        <form id="assets-form" class="card form-grid">
+          <h3>Tabungan Bank</h3>
+          <label>Bank A <input type="number" min="0" step="1000" id="bank-a" /></label>
+          <label>Bank B <input type="number" min="0" step="1000" id="bank-b" /></label>
+          <label>Bank C <input type="number" min="0" step="1000" id="bank-c" /></label>
+          <label>Bank D <input type="number" min="0" step="1000" id="bank-d" /></label>
+
+          <h3>Investasi</h3>
+          <label>Emas <input type="number" min="0" step="1000" id="inv-emas" /></label>
+          <label>Reksadana <input type="number" min="0" step="1000" id="inv-reksadana" /></label>
+          <label>SBN <input type="number" min="0" step="1000" id="inv-sbn" /></label>
+
+          <h3>Lainnya</h3>
+          <label>Cash <input type="number" min="0" step="1000" id="cash" /></label>
+
+          <button type="submit">Simpan Nilai Aset</button>
+        </form>
+      </section>
+
+      <section id="tab-master" class="tab-content">
+        <h2>Master Uang (Keseluruhan)</h2>
+        <div class="card stat-grid">
+          <div class="stat-item">
+            <span>Total Bank (A+B+C+D)</span>
+            <strong id="total-bank">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Total Investasi (Emas+Reksadana+SBN)</span>
+            <strong id="total-investasi">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Cash</span>
+            <strong id="total-cash">Rp0</strong>
+          </div>
+          <div class="stat-item highlight">
+            <span>Master Uang</span>
+            <strong id="total-master">Rp0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-laporan" class="tab-content">
+        <h2>Laporan Uang Masuk & Keluar</h2>
+        <div class="card filter-row">
+          <label>
+            Periode
+            <select id="report-period">
+              <option value="week">Minggu ini</option>
+              <option value="month">Bulan ini</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card stat-grid">
+          <div class="stat-item">
+            <span>Uang Masuk</span>
+            <strong id="report-income">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Uang Keluar</span>
+            <strong id="report-expense">Rp0</strong>
+          </div>
+          <div class="stat-item highlight">
+            <span>Selisih</span>
+            <strong id="report-balance">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-wrap">
+            <svg id="report-pie" viewBox="0 0 120 120" aria-label="Pie chart laporan"></svg>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="dot dot-income"></span>
+              <span>Masuk</span>
+              <strong id="legend-income">Rp0</strong>
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-expense"></span>
+              <span>Keluar</span>
+              <strong id="legend-expense">Rp0</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="income-form" class="card form-grid">
+          <h3>Tambah Uang Masuk</h3>
+          <label>
+            Tanggal
+            <input type="date" id="income-date" required />
+          </label>
+          <label>
+            Nominal Masuk (Rp)
+            <input type="number" id="income-amount" min="0" step="100" required />
+          </label>
+          <label>
+            Notes
+            <textarea id="income-notes" rows="2" placeholder="Contoh: gaji / bonus"></textarea>
+          </label>
+          <button type="submit">Simpan Uang Masuk</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="bottom-nav">
+      <button class="nav-btn active" data-tab="belanja">Belanja</button>
+      <button class="nav-btn" data-tab="aset">Aset</button>
+      <button class="nav-btn" data-tab="master">Master</button>
+      <button class="nav-btn" data-tab="laporan">Laporan</button>
+    </footer>
+
+    <section class="card backup-tools">
+      <h3>Backup Data</h3>
+      <p>Untuk GitHub Pages tanpa database, data disimpan di browser.</p>
+      <div class="backup-actions">
+        <button id="export-json" type="button">Export JSON</button>
+        <label class="import-label">
+          Import JSON
+          <input id="import-json" type="file" accept="application/json" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
